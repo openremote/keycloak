@@ -256,3 +256,26 @@ Pages address Keycloak's own message keys, and Keycloak resolves them while it r
 The wording is Keycloak's, including in English. This theme does not keep a house-style copy deck: an override can only be written in one language at a time, so it would show on an English page and nowhere else, and the theme would own auth copy it has no way to translate. A string that reads wrong reads wrong in every language, and the fix belongs in Keycloak.
 
 `theme/ui/src/i18n.ts` therefore holds only two things, both explained there: the handful of keys Keycloak ships no message for in any language, and the stripping of the literal `«` that Keycloak prefixes to its back-links, which the stylesheet already draws as a chevron.
+
+## Compact master OpenRemote tokens
+
+Keycloak adds a management client for each realm, and the master realm's `admin` role inherits those clients' roles.
+As realms are added, those roles and their audiences can make master access tokens too large for proxy requests.
+
+The image includes the `openremote-master-token-role-filter` protocol mapper for the `openremote` client in the `master` realm.
+It excludes Keycloak's realm-management clients from the client role claims and role-derived audiences in access tokens and introspection responses.
+The stock `roles` scope continues to provide realm roles, application client roles, and their audiences.
+
+A compatible OpenRemote Manager attaches the mapper at startup when Keycloak advertises it.
+Upgrade the Keycloak image before starting the Manager version that enables the mapper.
+If the mapper is unavailable, the Manager leaves the client configuration alone and checks again on its next startup.
+Users receive compact tokens on their next login or token refresh.
+
+From the repository root, run these Gradle tasks to test the mapper and package its JAR.
+
+```shell
+./gradlew :master-token-filter:test
+./gradlew :master-token-filter:installDist
+```
+
+The build copies the JAR to `build/image/openremote-master-token-filter.jar` for the Docker image build.
