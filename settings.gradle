@@ -5,6 +5,16 @@ dependencyResolutionManagement {
     }
 }
 
-include 'self-register-user-configure'
-include 'theme'
-include 'master-token-filter'
+// A .buildignore next to a build.gradle excludes that project from discovery.
+fileTree(
+    dir: rootDir,
+    include: '**/build.gradle',
+    excludes: ['**/.git/**', '**/.gradle/**', '**/build/**', '**/dist/**', '**/node_modules/**']
+).matching {
+    exclude 'build.gradle'
+}.sort { it.path }.each { buildFile ->
+    def projectDir = buildFile.parentFile
+    if (!new File(projectDir, '.buildignore').exists()) {
+        include rootDir.toPath().relativize(projectDir.toPath()).join(':')
+    }
+}
