@@ -1,5 +1,5 @@
 plugins {
-    id 'java'
+    id 'groovy'
 }
 
 base {
@@ -12,9 +12,9 @@ dependencies {
     testImplementation platform(libs.keycloakBom)
     testImplementation libs.keycloakServices
     testImplementation platform(libs.junitBom)
-    testImplementation libs.junitJupiterApi
-    testImplementation libs.mockitoCore
-    testRuntimeOnly libs.junitJupiterEngine
+    testImplementation libs.groovy
+    testImplementation platform(libs.spockBom)
+    testImplementation libs.spockCore
     testRuntimeOnly libs.junitPlatformLauncher
 }
 
