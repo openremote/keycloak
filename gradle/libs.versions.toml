@@ -1,21 +1,19 @@
 [versions]
-autoService = "1.1.1"
-byteBuddy = "1.17.5"
 jackson = "2.22.2"
-jbossLogging = "3.6.1.Final"
-keycloak = "26.6.4"
-lombok = "1.18.38"
-slf4j = "2.0.17"
+junit = "6.1.3"
+keycloak = "26.8.2"
+mockito = "5.23.0"
 
 [libraries]
-autoService = { module = "com.google.auto.service:auto-service", version.ref = "autoService" }
-byteBuddy = { module = "net.bytebuddy:byte-buddy", version.ref = "byteBuddy" }
-byteBuddyAgent = { module = "net.bytebuddy:byte-buddy-agent", version.ref = "byteBuddy" }
 jacksonDatabind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
-jbossLogging = { module = "org.jboss.logging:jboss-logging", version.ref = "jbossLogging" }
-keycloakCore = { module = "org.keycloak:keycloak-core", version.ref = "keycloak" }
-keycloakServerSpi = { module = "org.keycloak:keycloak-server-spi", version.ref = "keycloak" }
-keycloakServerSpiPrivate = { module = "org.keycloak:keycloak-server-spi-private", version.ref = "keycloak" }
-keycloakServices = { module = "org.keycloak:keycloak-services", version.ref = "keycloak" }
-lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
-slf4jApi = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+jbossLogging = { module = "org.jboss.logging:jboss-logging" }
+junitBom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junitJupiterApi = { module = "org.junit.jupiter:junit-jupiter-api" }
+junitJupiterEngine = { module = "org.junit.jupiter:junit-jupiter-engine" }
+junitPlatformLauncher = { module = "org.junit.platform:junit-platform-launcher" }
+keycloakBom = { module = "org.keycloak:keycloak-dependencies-server-min", version.ref = "keycloak" }
+keycloakCore = { module = "org.keycloak:keycloak-core" }
+keycloakServerSpi = { module = "org.keycloak:keycloak-server-spi" }
+keycloakServerSpiPrivate = { module = "org.keycloak:keycloak-server-spi-private" }
+keycloakServices = { module = "org.keycloak:keycloak-services" }
+mockitoCore = { module = "org.mockito:mockito-core", version.ref = "mockito" }

@@ -192,10 +192,6 @@ processResources.dependsOn 'unpackLoginTheme'
 // ui/.keycloak (gitignored). Nothing here reaches the jar.
 // ---------------------------------------------------------------------------
 
-repositories {
-    mavenCentral()
-}
-
 /*
  * The Keycloak the image actually runs, taken from the Dockerfile's ARG VERSION, because the
  * pages to compare against are the ones that version serves. The version catalog's keycloak

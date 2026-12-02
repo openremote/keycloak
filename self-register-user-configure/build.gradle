@@ -10,11 +10,8 @@ configurations {
     jarLibs
 }
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
+    implementation platform(libs.keycloakBom)
     implementation libs.keycloakServerSpi
     implementation libs.keycloakServerSpiPrivate
     implementation libs.keycloakCore
