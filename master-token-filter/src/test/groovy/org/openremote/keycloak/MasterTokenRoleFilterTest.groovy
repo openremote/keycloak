@@ -21,6 +21,7 @@ package org.openremote.keycloak
 import org.keycloak.models.AuthenticatedClientSessionModel
 import org.keycloak.models.ClientModel
 import org.keycloak.models.ClientSessionContext
+import org.keycloak.models.Constants
 import org.keycloak.models.KeycloakContext
 import org.keycloak.models.KeycloakSession
 import org.keycloak.models.ProtocolMapperModel
@@ -29,7 +30,9 @@ import org.keycloak.models.RealmProvider
 import org.keycloak.models.UserSessionModel
 import org.keycloak.protocol.ProtocolMapperUtils
 import org.keycloak.protocol.oidc.mappers.AudienceResolveProtocolMapper
+import org.keycloak.protocol.oidc.mappers.UserClientRoleMappingMapper
 import org.keycloak.representations.AccessToken
+import org.keycloak.representations.IDToken
 import spock.lang.Specification
 
 import java.util.stream.Stream
@@ -37,9 +40,11 @@ import java.util.stream.Stream
 class MasterTokenRoleFilterTest extends Specification {
 
     MasterTokenRoleFilter filter = new MasterTokenRoleFilter()
+    MasterTokenRoleRestorer restorer = new MasterTokenRoleRestorer()
+    Map contextAttributes = [:]
     AccessToken resolvedRoles = new AccessToken()
     KeycloakSession session = Mock()
-    ClientSessionContext clientSession = Stub()
+    ClientSessionContext clientSession = Mock()
     UserSessionModel userSession = Stub()
     RealmModel realm = Stub()
     ClientModel client = Stub()
@@ -48,6 +53,12 @@ class MasterTokenRoleFilterTest extends Specification {
     def setup() {
         def authenticatedClient = Stub(AuthenticatedClientSessionModel)
         clientSession.getClientSession() >> authenticatedClient
+        clientSession.getAttribute(_ as String, _ as Class) >> { String name, Class type ->
+            type.cast(contextAttributes[name])
+        }
+        clientSession.setAttribute(_ as String, _) >> { String name, Object value -> contextAttributes[name] = value }
+        def restorerModel = new ProtocolMapperModel(protocolMapper: MasterTokenRoleRestorer.PROVIDER_ID)
+        clientSession.getProtocolMappersStream() >> { Stream.of(restorerModel) }
         authenticatedClient.getClient() >> client
         authenticatedClient.getUserSession() >> userSession
         userSession.getId() >> "session-id"
@@ -58,13 +69,14 @@ class MasterTokenRoleFilterTest extends Specification {
         session.getContext() >> context
         context.getClient() >> client
         session.getAttribute(_ as String, AccessToken) >> resolvedRoles
-        config.setConfig(["access.token.claim": "true", "introspection.token.claim": "true"])
+        config.setConfig(["access.token.claim": "true", "introspection.token.claim": "true", "lightweight.claim": "true"])
     }
 
-    def "filters only management clients before audience resolution"() {
+    def "preserves ID token roles and explicit audiences with lightweight tokens set to #lightweight"() {
         given:
         client.getClientId() >> "openremote"
         realm.getName() >> "master"
+        client.getAttribute(Constants.USE_LIGHTWEIGHT_ACCESS_TOKEN_ENABLED) >> lightweight.toString()
         managedClients("master-realm", "tenant-management")
         resolvedRoles.addAccess("master-realm").addRole("manage-realm")
         resolvedRoles.addAccess("tenant-management").addRole("manage-users")
@@ -76,20 +88,36 @@ class MasterTokenRoleFilterTest extends Specification {
         resolvedRoles.setRealmAccess(realmAccess)
         def token = new AccessToken()
         def audienceMapper = new AudienceResolveProtocolMapper()
+        def audienceMapping = AudienceResolveProtocolMapper.createClaimMapper("audience", true, true)
+        audienceMapping.config["lightweight.claim"] = "true"
+        def roleMapper = new UserClientRoleMappingMapper()
+        def roleMapping = UserClientRoleMappingMapper.create(null, null, "client roles",
+            'resource_access.${client_id}.roles', true, true, true, true)
+        roleMapping.config["lightweight.claim"] = "true"
+        def idToken = new IDToken()
+        token.addAudience("master-realm")
 
         when:
         filter.transformAccessToken(token, config, session, userSession, clientSession)
-        audienceMapper.transformAccessToken(token,
-                AudienceResolveProtocolMapper.createClaimMapper("audience", true, true),
-                session, userSession, clientSession)
+        audienceMapper.transformAccessToken(token, audienceMapping, session, userSession, clientSession)
+        roleMapper.transformAccessToken(token, roleMapping, session, userSession, clientSession)
+        restorer.transformAccessToken(token, config, session, userSession, clientSession)
+        roleMapper.transformIDToken(idToken, roleMapping, session, userSession, clientSession)
 
         then:
-        resolvedRoles.resourceAccess.keySet() == ["reports-realm", "openremote", "account"] as Set
+        resolvedRoles.resourceAccess.keySet() == ["master-realm", "tenant-management", "reports-realm", "openremote", "account"] as Set
+        token.resourceAccess.keySet() == ["reports-realm", "openremote", "account"] as Set
+        idToken.otherClaims.resource_access["tenant-management"].roles.toSet() == ["manage-users"] as Set
+        idToken.otherClaims.resource_access["master-realm"].roles.toSet() == ["manage-realm"] as Set
         resolvedRoles.getResourceAccess("reports-realm").roles == ["viewer"] as Set
         resolvedRoles.realmAccess.roles == ["admin"] as Set
-        token.audience.toSet() == ["reports-realm", "account"] as Set
+        token.audience.toSet() == ["master-realm", "reports-realm", "account"] as Set
         filter.priority > ProtocolMapperUtils.PRIORITY_HARDCODED_ROLE_MAPPER
         filter.priority < audienceMapper.priority
+        restorer.priority > roleMapper.priority
+
+        where:
+        lightweight << [false, true]
     }
 
     def "filters management roles during introspection"() {
@@ -101,10 +129,16 @@ class MasterTokenRoleFilterTest extends Specification {
         resolvedRoles.addAccess("reports").addRole("viewer")
 
         when:
-        filter.transformIntrospectionToken(new AccessToken(), config, session, userSession, clientSession)
+        def token = new AccessToken()
+        filter.transformIntrospectionToken(token, config, session, userSession, clientSession)
+        new AudienceResolveProtocolMapper().transformIntrospectionToken(token,
+            AudienceResolveProtocolMapper.createClaimMapper("audience", true, true),
+            session, userSession, clientSession)
+        restorer.transformIntrospectionToken(token, config, session, userSession, clientSession)
 
         then:
-        resolvedRoles.resourceAccess.keySet() == ["reports"] as Set
+        token.audience.toSet() == ["reports"] as Set
+        resolvedRoles.resourceAccess.keySet() == ["tenant-management", "reports"] as Set
     }
 
     def "leaves management roles untouched for #clientId in #realmName"() {
@@ -137,6 +171,21 @@ class MasterTokenRoleFilterTest extends Specification {
         then:
         resolvedRoles.resourceAccess.isEmpty()
         0 * session.realms()
+    }
+
+    def "skips filtering when the companion mapper is unavailable"() {
+        given:
+        client.getClientId() >> "openremote"
+        realm.getName() >> "master"
+        resolvedRoles.addAccess("tenant-management").addRole("manage-users")
+
+        when:
+        filter.transformAccessToken(new AccessToken(), config, session, userSession, clientSession)
+
+        then:
+        1 * clientSession.getProtocolMappersStream() >> Stream.empty()
+        0 * session.realms()
+        resolvedRoles.getResourceAccess("tenant-management").roles == ["manage-users"] as Set
     }
 
     private void managedClients(String... clientIds) {

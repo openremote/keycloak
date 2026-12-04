@@ -1,1 +1,2 @@
 org.openremote.keycloak.MasterTokenRoleFilter
+org.openremote.keycloak.MasterTokenRoleRestorer

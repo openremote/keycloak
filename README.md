@@ -265,10 +265,11 @@ As realms are added, those roles and their audiences can make master access toke
 The image includes the `openremote-master-token-role-filter` protocol mapper for the `openremote` client in the `master` realm.
 It excludes Keycloak's realm-management clients from the client role claims and role-derived audiences in access tokens and introspection responses.
 The stock `roles` scope continues to provide realm roles, application client roles, and their audiences.
+The companion `openremote-master-token-role-restorer` mapper restores the resolved roles before Keycloak generates any ID token, preserving explicitly configured ID-token claims.
 
-A compatible OpenRemote Manager attaches the mapper at startup when Keycloak advertises it.
+A compatible OpenRemote Manager attaches both mappers at startup when Keycloak advertises them.
 Upgrade the Keycloak image before starting the Manager version that enables the mapper.
-If the mapper is unavailable, the Manager leaves the client configuration alone and checks again on its next startup.
+If either provider is unavailable, the Manager leaves the client configuration alone and checks again on its next startup.
 Users receive compact tokens on their next login or token refresh.
 
 From the repository root, run these Gradle tasks to test the mapper and package its JAR.
