@@ -63,6 +63,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Run Gradle tests
+        run: ./gradlew test
+
       # downloadStockKeycloak fetches Keycloak's own themes, FreeMarker and Jackson so the local dev
       # server can render stock pages. None of it goes in the image, so CI skips it rather than
       # downloading it on every run and failing a release if Maven Central is unreachable.
