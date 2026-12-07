@@ -36,6 +36,7 @@ ENV KC_HTTP_RELATIVE_PATH=$KC_HTTP_RELATIVE_PATH
 # Install custom providers
 COPY --chown=keycloak:keycloak build/image/openremote-theme-provider.jar /opt/keycloak/providers
 COPY --chown=keycloak:keycloak build/image/openremote-self-register-configure-event-listener.jar /opt/keycloak/providers
+COPY --chown=keycloak:keycloak build/image/openremote-master-token-filter.jar /opt/keycloak/providers
 
 WORKDIR /opt/keycloak
 

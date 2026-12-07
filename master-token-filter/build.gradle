@@ -1,0 +1,32 @@
+plugins {
+    id 'groovy'
+}
+
+base {
+    archivesName = 'openremote-master-token-filter'
+}
+
+dependencies {
+    compileOnly platform(libs.keycloakBom)
+    compileOnly libs.keycloakServices
+    testImplementation platform(libs.keycloakBom)
+    testImplementation libs.keycloakServices
+    testImplementation platform(libs.junitBom)
+    testImplementation libs.groovy
+    testImplementation platform(libs.spockBom)
+    testImplementation libs.spockCore
+    testRuntimeOnly libs.junitPlatformLauncher
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.register('installDist', Copy) {
+    into "${rootDir}/build/image"
+    from jar.outputs
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
