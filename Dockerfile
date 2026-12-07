@@ -86,7 +86,9 @@ ENV KC_BOOTSTRAP_ADMIN_USERNAME=admin
 ENV KC_BOOTSTRAP_ADMIN_PASSWORD=secret
 ENV KEYCLOAK_SELF_REGISTERED_USER_ROLES="{ }"
 
-HEALTHCHECK --interval=3s --timeout=3s --start-period=30s --retries=120 CMD curl --head -fsS http://localhost:9000/auth/health/ready || exit 1
+# Use exec form so a probe timeout cannot orphan curl under Java (PID 1), where it can become a zombie.
+HEALTHCHECK --interval=3s --timeout=3s --start-period=30s --retries=120 \
+    CMD ["curl", "--head", "-fsS", "http://localhost:9000/auth/health/ready"]
 
 EXPOSE 8080
 
