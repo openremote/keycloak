@@ -61,7 +61,7 @@ Work from the link you were given: node ids change when the file is reorganized,
 ## Gradle
 
 - The jar is assembled from two resource roots, so anything under `src/main/resources/theme/openremote/login` collides with the generated theme.
-- The Dockerfile's `ARG VERSION` is the Keycloak the image runs; the version catalog's `keycloak` is what the event listener compiles against. `downloadStockKeycloak` reads the Dockerfile.
+- The `keycloak/keycloak:` tag the Dockerfile's `FROM` lines pin is the Keycloak the image runs; the version catalog's `keycloak` is what the event listener compiles against. `downloadStockKeycloak` reads the tag in the Dockerfile.
 
 ## Dev server
 
