@@ -6,19 +6,13 @@ updates:
       - "/"
     schedule:
       interval: "daily"
-    groups:
-      anchore-scan-action:
-        patterns:
-          - "anchore/scan-action*"
+    rebase-strategy: disabled # Prevent unnecessary pipeline runs
 
   # Maintain npm/Yarn dependencies
   - package-ecosystem: "npm"
     directory: "/theme/ui"
     schedule:
       interval: "weekly"
-      day: "monday"
-      time: "03:00"
-      timezone: "Europe/Amsterdam"
     groups:
       openremote:
         patterns:
@@ -34,9 +28,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-      day: "monday"
-      time: "03:00"
-      timezone: "Europe/Amsterdam"
     rebase-strategy: disabled # Prevent unnecessary pipeline runs
 
   # Maintain Docker base images
