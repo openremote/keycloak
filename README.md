@@ -84,7 +84,7 @@ Build the jar and mount it into a stock Keycloak — no need to build this repo'
 ./gradlew :theme:jar
 
 # The Keycloak this image is built on, read from the Dockerfile so the two cannot drift
-KC_VERSION=$(sed -n 's/^ARG VERSION=//p' Dockerfile)
+KC_VERSION=$(sed -nE 's/^FROM keycloak\/keycloak:([^ ]+).*/\1/p' Dockerfile | head -n1)
 
 docker run --rm -p 8081:8080 \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
@@ -101,7 +101,7 @@ Pages that are awkward to reach by driving a flow can be deep-linked with [appli
 To read Keycloak's own templates and message bundle for reference — which is the fastest way to answer "what does Keycloak do here?" — take them from Maven rather than from a container:
 
 ```shell
-KC_VERSION=$(sed -n 's/^ARG VERSION=//p' Dockerfile)
+KC_VERSION=$(sed -nE 's/^FROM keycloak\/keycloak:([^ ]+).*/\1/p' Dockerfile | head -n1)
 curl -O "https://repo1.maven.org/maven2/org/keycloak/keycloak-themes/$KC_VERSION/keycloak-themes-$KC_VERSION.jar"
 unzip -q "keycloak-themes-$KC_VERSION.jar" 'theme/base/login/*' 'theme/keycloak.v2/login/*'
 ```
