@@ -193,18 +193,25 @@ processResources.dependsOn 'unpackLoginTheme'
 // ---------------------------------------------------------------------------
 
 /*
- * The Keycloak the image actually runs, taken from the Dockerfile's ARG VERSION, because the
+ * The Keycloak the image actually runs, taken from the tag the Dockerfile's FROM lines pin, because the
  * pages to compare against are the ones that version serves. The version catalog's keycloak
  * entry is the SPI this repo compiles against, and is not necessarily the same.
  */
 def keycloakImageVersion = providers.fileContents(rootProject.layout.projectDirectory.file('Dockerfile'))
         .asText
         .map { dockerfile ->
-            def match = dockerfile =~ /(?m)^ARG VERSION=(\S+)\s*$/
-            if (!match.find()) {
-                throw new GradleException('No `ARG VERSION=` line in the Dockerfile')
+            def tags = (dockerfile =~ /(?m)^FROM keycloak\/keycloak:([0-9][0-9a-z.\-]*)(\s+AS\s+[\w-]+)?\s*$/).collect { it[1] }
+            def references = (dockerfile =~ /(?m)^FROM\b.*\bkeycloak\/keycloak\b/).count
+            if (!references) {
+                throw new GradleException('No `FROM keycloak/keycloak:<version>` line in the Dockerfile')
             }
-            match.group(1)
+            if (tags.size() != references) {
+                throw new GradleException('Cannot read the Keycloak version from a `FROM keycloak/keycloak` line in the Dockerfile')
+            }
+            if (tags.toSet().size() != 1) {
+                throw new GradleException("The Dockerfile's two keycloak/keycloak stages pin different versions: ${tags.unique()}")
+            }
+            tags[0]
         }
         .get()
 

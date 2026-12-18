@@ -1,0 +1,45 @@
+version: 2
+updates:
+  # Maintain dependencies for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: "daily"
+    rebase-strategy: disabled # Prevent unnecessary pipeline runs
+
+  # Maintain npm/Yarn dependencies
+  - package-ecosystem: "npm"
+    directory: "/theme/ui"
+    schedule:
+      interval: "weekly"
+    groups:
+      openremote:
+        patterns:
+          - "@openremote/*"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@openremote/*"
+    rebase-strategy: disabled # Prevent unnecessary pipeline runs
+
+  # Maintain Java dependencies for the Gradle multi-project build.
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "org.keycloak:*"
+        update-types: ["version-update:semver-major"]
+    rebase-strategy: disabled # Prevent unnecessary pipeline runs
+
+  # Maintain Docker base images
+  - package-ecosystem: "docker"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "keycloak/keycloak"
+        update-types: ["version-update:semver-major"]
+    rebase-strategy: disabled # Prevent unnecessary pipeline runs

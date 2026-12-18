@@ -2,8 +2,6 @@
 # Keycloak image built for postgresql support with theme handling customisation
 # to always fallback to standard openremote theme.
 # ------------------------------------------------------------------------------------
-ARG VERSION=26.8.2
-
 ARG KC_HEALTH_ENABLED=true
 ARG KC_METRICS_ENABLED=true
 ARG KC_DB=postgres
@@ -17,7 +15,7 @@ RUN mkdir -p /mnt/rootfs && \
     dnf --installroot /mnt/rootfs clean all && \
     rpm --root /mnt/rootfs -e --nodeps setup
 
-FROM keycloak/keycloak:${VERSION} AS builder
+FROM keycloak/keycloak:26.8.2 AS builder
 
 # Add git commit label must be specified at build time using --build-arg GIT_COMMIT=dadadadadad
 ARG GIT_COMMIT=unknown
@@ -43,7 +41,7 @@ WORKDIR /opt/keycloak
 # Build custom image and copy into this new image
 RUN /opt/keycloak/bin/kc.sh build
 
-FROM keycloak/keycloak:${VERSION}
+FROM keycloak/keycloak:26.8.2
 
 # Reinstate build args in case starting in dev mode
 ARG KC_HEALTH_ENABLED
