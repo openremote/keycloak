@@ -83,8 +83,8 @@ function pinnedVersion(dockerfile) {
   const references = [...dockerfile.matchAll(/^FROM\b.*\bkeycloak\/keycloak\b/gm)];
 
   if (references.length === 0) {
-     throw new Error("No `FROM keycloak/keycloak:<version>` line in the Dockerfile");
-   }
+    throw new Error("No `FROM keycloak/keycloak:<version>` line in the Dockerfile");
+  }
   if (matches.length !== references.length) {
     throw new Error("Cannot read the Keycloak version from a `FROM keycloak/keycloak` line in the Dockerfile");
   }
