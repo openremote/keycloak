@@ -193,7 +193,7 @@ processResources.dependsOn 'unpackLoginTheme'
 // ---------------------------------------------------------------------------
 
 /*
- * The Keycloak the image actually runs, taken from the Dockerfile's ARG VERSION, because the
+ * The Keycloak the image actually runs, taken from the tag the Dockerfile's FROM lines pin, because the
  * pages to compare against are the ones that version serves. The version catalog's keycloak
  * entry is the SPI this repo compiles against, and is not necessarily the same.
  */
