@@ -108,7 +108,7 @@ Most of what this theme depends on lives in Keycloak rather than here: the messa
 
 `yarn check-keycloak` is the check that notices, and it is run by `.github/workflows/keycloak-drift.yml` on pushes to `main` and on every pull request that touches what it reads: `src/`, the `Dockerfile`, `theme/build.gradle`, any of the three scripts behind it, `package.json`, `yarn.lock` or the workflow itself. It keeps no record of its own: a Keycloak version's templates never change, so the published jar for each version is the record, and the `Dockerfile` and git history say which versions those are.
 
-**What it checks about the theme**, each true or false against the version `ARG VERSION` pins, and a failure when false:
+**What it checks about the theme**, each true or false against the version the Dockerfile's `FROM` pins, and a failure when false:
 
 | Checked | Means |
 | --- | --- |
@@ -159,11 +159,11 @@ The Vaadin components and the design system have their own versions and their ow
 - **`Keycloak <version> ships no "x" login theme`** — the parent theme the pages we do not implement fall through to is not in Keycloak's jar, so there is nothing to compare ours against. Check `loginParentTheme`, in `theme/build.gradle` or in the environment.
 - **`src/pages/<file> declares a pageId that ... cannot read`**: the packaging step reads the declaration the same way, and stops on it too rather than leave the page out of the jar. Write it as a quoted string, `export const pageId = "<page>.ftl";`.
 
-Anything else it stops on is something it needs before it can check at all, and the message says which: the `ARG VERSION=` line or the `loginParentTheme` default it reads the versions from, the declarations it reads in `src/i18n.ts` or `src/pages`, the download, or `unzip` or a JDK.
+Anything else it stops on is something it needs before it can check at all, and the message says which: the `FROM keycloak/keycloak:` tags or the `loginParentTheme` default it reads the versions from, the declarations it reads in `src/i18n.ts` or `src/pages`, the download, or `unzip` or a JDK.
 
 ### When you bump Keycloak
 
-Change `ARG VERSION` in the `Dockerfile` and run `yarn check-keycloak`. The checks above run against the new version, and the report is the review list for the upgrade: a control Keycloak relabelled fails it, the rest is for reading. Nothing else in the repo needs the version: the build and this check both read it from there.
+Change the `keycloak/keycloak:` tag in both `FROM` lines in the `Dockerfile` and run `yarn check-keycloak`. The checks above run against the new version, and the report is the review list for the upgrade: a control Keycloak relabelled fails it, the rest is for reading. Nothing else in the repo needs the version: the build and this check both read it from there.
 
 Then look at Keycloakify, which has its own version in `package.json`. The dev server's page list and mock data, and the `KcContext` types a page is written against, come from Keycloakify's release, not from Keycloak's, so a page the new Keycloak added is missing from both until Keycloakify ships it. That is why a new page upstream shows in the dev server's menu only greyed out, under "no Keycloakify mock". For each new page, the report says whether the installed Keycloakify has it, and its header says how many releases the installed one is behind. When it is behind and something is missing, run the `yarn up keycloakify` the header prints in the same change, then the check again, and look in the dev server. Whatever is still missing, no release has yet. `tsc` catches a type that did change. A new major is a migration of its own, not part of a Keycloak bump: `yarn up` takes npm's latest release, so check that `package.json` stayed on the same major.
 
