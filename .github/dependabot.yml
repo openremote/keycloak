@@ -28,6 +28,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      - dependency-name: "org.keycloak:*"
+        update-types: ["version-update:semver-major"]
     rebase-strategy: disabled # Prevent unnecessary pipeline runs
 
   # Maintain Docker base images
