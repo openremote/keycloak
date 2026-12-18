@@ -211,6 +211,7 @@ def keycloakImageVersion = providers.fileContents(rootProject.layout.projectDire
 configurations {
     stockKeycloakThemes { canBeConsumed = false; transitive = false }
     stockKeycloakVendor { canBeConsumed = false; transitive = false }
+    stockKeycloakServices { canBeConsumed = false; transitive = false }
     stockRenderer { canBeConsumed = false }
 }
 
@@ -218,6 +219,8 @@ dependencies {
     stockKeycloakThemes "org.keycloak:keycloak-themes:${keycloakImageVersion}"
     // PatternFly and the other assets the themes import live in a jar of their own.
     stockKeycloakVendor "org.keycloak:keycloak-themes-vendor:${keycloakImageVersion}"
+    // The templates every theme imports, such as theme-resources.ftl, live in Keycloak's own jar.
+    stockKeycloakServices "org.keycloak:keycloak-services:${keycloakImageVersion}"
     // Keycloak's parent pom pins the FreeMarker it renders with, so this follows it on upgrade.
     stockRenderer platform("org.keycloak:keycloak-parent:${keycloakImageVersion}")
     stockRenderer 'org.freemarker:freemarker'
@@ -257,6 +260,9 @@ tasks.register('downloadStockKeycloak', Sync) {
     }
     from(zipTree(configurations.stockKeycloakVendor.elements.map { it.first().asFile })) {
         include 'theme/keycloak/common/**'
+    }
+    from(zipTree(configurations.stockKeycloakServices.elements.map { it.first().asFile })) {
+        include 'theme-resources/templates/**'
     }
     // The renderer's classpath, as a directory: it is passed to java as `lib/*`, so which jars are
     // in it is the resolved graph's business and nothing here has to name them.
