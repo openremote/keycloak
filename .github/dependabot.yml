@@ -1,0 +1,56 @@
+version: 2
+updates:
+  # Maintain dependencies for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: "daily"
+    groups:
+      anchore-scan-action:
+        patterns:
+          - "anchore/scan-action*"
+
+  # Maintain npm/Yarn dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "Europe/Amsterdam"
+    groups:
+      vaadin:
+        patterns:
+          - "@vaadin/*"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@openremote/*"
+    rebase-strategy: disabled # Prevent unnecessary pipeline runs
+    ignore:
+      - dependency-name: "@material/*" # Material components are deprecated and no longer maintained
+
+  # Maintain Java dependencies for the Gradle multi-project build.
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "Europe/Amsterdam"
+    rebase-strategy: disabled # Prevent unnecessary pipeline runs
+
+  # Maintain Docker base images
+  - package-ecosystem: "docker"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "Europe/Amsterdam"
+    groups:
+      docker-dependencies:
+        group-by: dependency-name
+    rebase-strategy: disabled # Prevent unnecessary pipeline runs
