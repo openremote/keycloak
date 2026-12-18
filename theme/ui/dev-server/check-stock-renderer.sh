@@ -5,8 +5,9 @@
 #
 # What this covers is the toolchain the compare pane stands on: what `./gradlew
 # downloadStockKeycloak` fetched, the classpath it assembled, the JDK running the renderer as a
-# source file, and FreeMarker finding a template through the theme chain. It does not cover the
-# dev server itself, nor keycloakBehavior(), which is what adapts a page's mock data.
+# source file, and FreeMarker finding a template through the theme chain and the templates Keycloak
+# shares across themes. It does not cover the dev server itself, nor keycloakBehavior(), which is
+# what adapts a page's mock data.
 #
 # The model is the smallest error.ftl accepts, because the template is the instrument here, not
 # the subject. Run it from anywhere:
