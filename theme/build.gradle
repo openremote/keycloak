@@ -200,11 +200,14 @@ processResources.dependsOn 'unpackLoginTheme'
 def keycloakImageVersion = providers.fileContents(rootProject.layout.projectDirectory.file('Dockerfile'))
         .asText
         .map { dockerfile ->
-            def match = dockerfile =~ /(?m)^ARG VERSION=(\S+)\s*$/
-            if (!match.find()) {
-                throw new GradleException('No `ARG VERSION=` line in the Dockerfile')
+            def tags = (dockerfile =~ /(?m)^FROM keycloak\/keycloak:([0-9][0-9a-z.\-]*)(\s+AS\s+\w+)?\s*$/).collect { it[1] }
+            if (tags.isEmpty()) {
+                throw new GradleException('No `FROM keycloak/keycloak:<version>` line in the Dockerfile')
             }
-            match.group(1)
+            if (tags.toSet().size() != 1) {
+                throw new GradleException("The Dockerfile's two keycloak/keycloak stages pin different versions: ${tags.unique()}")
+            }
+            tags[0]
         }
         .get()
 
