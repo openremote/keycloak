@@ -13,23 +13,21 @@ updates:
 
   # Maintain npm/Yarn dependencies
   - package-ecosystem: "npm"
-    directory: "/"
+    directory: "/theme/ui"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "03:00"
       timezone: "Europe/Amsterdam"
     groups:
-      vaadin:
+      openremote:
         patterns:
-          - "@vaadin/*"
+          - "@openremote/*"
     cooldown:
       default-days: 7
       exclude:
         - "@openremote/*"
     rebase-strategy: disabled # Prevent unnecessary pipeline runs
-    ignore:
-      - dependency-name: "@material/*" # Material components are deprecated and no longer maintained
 
   # Maintain Java dependencies for the Gradle multi-project build.
   - package-ecosystem: "gradle"
