@@ -79,13 +79,16 @@ function parentTheme() {
 }
 
 function pinnedVersion(dockerfile) {
-  const match = /^ARG VERSION=(\S+)\s*$/m.exec(dockerfile);
+  const matches = [...dockerfile.matchAll(/^FROM keycloak\/keycloak:([0-9][0-9a-z.\-]*)(?:\s+AS\s+\w+)?\s*$/gm)];
 
-  if (match === null) {
-    throw new Error("No `ARG VERSION=` line in the Dockerfile");
+  if (matches.length === 0) {
+    throw new Error("No `FROM keycloak/keycloak:<version>` line in the Dockerfile");
+  }
+  if (new Set(matches.map(m => m[1])).size > 1) {
+    throw new Error("The Dockerfile's two keycloak/keycloak stages pin different versions");
   }
 
-  return match[1];
+  return matches[0][1];
 }
 
 function git(...args) {
