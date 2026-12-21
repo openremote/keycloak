@@ -32,7 +32,7 @@ The jar built by `:theme` provides one Keycloak theme named `openremote`, with t
 * **login** — built from [`theme/ui`](theme/ui), a [Keycloakify](https://keycloakify.dev) project. The pages are TypeScript and [Lit](https://lit.dev), rendering [`@openremote/or-vaadin-components`](https://www.npmjs.com/package/@openremote/or-vaadin-components) styled by [`@openremote/theme`](https://www.npmjs.com/package/@openremote/theme). rspack bundles it and Keycloakify wraps the bundle in the FreeMarker templates Keycloak serves.
 * **email** — plain FreeMarker in `theme/src/main/resources/theme/openremote/email`, unaffected by the above.
 
-**The login theme needs Keycloak 26 or newer**, which is what this image's `ARG VERSION` builds. `theme/ui/package.json` says the same thing — Keycloakify's `keycloakVersionTargets` has `"22-to-25": false` — and on an older server it does not degrade, it breaks in ways that look like theme bugs:
+**The login theme needs Keycloak 26 or newer**, which is what this image's `FROM` pins. `theme/ui/package.json` says the same thing — Keycloakify's `keycloakVersionTargets` has `"22-to-25": false` — and on an older server it does not degrade, it breaks in ways that look like theme bugs:
 
 * Registration, update-profile and the identity-provider profile review render **no fields at all** beyond the passwords. Keycloak only drives these from the declarative user profile once it is always on, in 26; 22-to-25 keeps it behind a feature flag and, with the flag off, serves a fixed-field `register.ftl` with no `profile` in the model. The theme logs this to the browser console rather than leaving you to guess.
 * Before 24, Keycloak fails to load the theme **entirely** and serves its own pages: the theme's `parent=keycloak.v2` (see `theme/build.gradle`) does not exist there.
@@ -84,7 +84,7 @@ Build the jar and mount it into a stock Keycloak — no need to build this repo'
 ./gradlew :theme:jar
 
 # The Keycloak this image is built on, read from the Dockerfile so the two cannot drift
-KC_VERSION=$(sed -n 's/^ARG VERSION=//p' Dockerfile)
+KC_VERSION=$(sed -nE 's/^FROM keycloak\/keycloak:([^ ]+).*/\1/p' Dockerfile | head -n1)
 
 docker run --rm -p 8081:8080 \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
@@ -101,7 +101,7 @@ Pages that are awkward to reach by driving a flow can be deep-linked with [appli
 To read Keycloak's own templates and message bundle for reference — which is the fastest way to answer "what does Keycloak do here?" — take them from Maven rather than from a container:
 
 ```shell
-KC_VERSION=$(sed -n 's/^ARG VERSION=//p' Dockerfile)
+KC_VERSION=$(sed -nE 's/^FROM keycloak\/keycloak:([^ ]+).*/\1/p' Dockerfile | head -n1)
 curl -O "https://repo1.maven.org/maven2/org/keycloak/keycloak-themes/$KC_VERSION/keycloak-themes-$KC_VERSION.jar"
 unzip -q "keycloak-themes-$KC_VERSION.jar" 'theme/base/login/*' 'theme/keycloak.v2/login/*'
 ```
