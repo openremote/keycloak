@@ -96,7 +96,7 @@ jobs:
           DOCKER_BUILD_RECORD_UPLOAD: false
 
       - name: Scan Keycloak Docker image
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         id: keycloak-anchore-scan
         with:
           image: ${{ steps.set-tags.outputs.keycloakDockerImage }}
