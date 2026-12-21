@@ -15,7 +15,7 @@ RUN mkdir -p /mnt/rootfs && \
     dnf --installroot /mnt/rootfs clean all && \
     rpm --root /mnt/rootfs -e --nodeps setup
 
-FROM keycloak/keycloak:26.8.2 AS builder
+FROM keycloak/keycloak:26.8.3 AS builder
 
 # Add git commit label must be specified at build time using --build-arg GIT_COMMIT=dadadadadad
 ARG GIT_COMMIT=unknown
@@ -41,7 +41,7 @@ WORKDIR /opt/keycloak
 # Build custom image and copy into this new image
 RUN /opt/keycloak/bin/kc.sh build
 
-FROM keycloak/keycloak:26.8.2
+FROM keycloak/keycloak:26.8.3
 
 # Reinstate build args in case starting in dev mode
 ARG KC_HEALTH_ENABLED
