@@ -39,13 +39,16 @@ import java.util.Properties;
  *
  * This is what lets the dev server show a stock Keycloak page next to ours (and a page this theme
  * does not implement in place of a placeholder) without running Keycloak. The templates are
- * Keycloak's, extracted from its keycloak-themes jar by `./gradlew installDist`, so nothing about
- * them is reproduced here. What is reproduced is the small part of Keycloak's FreeMarker provider
- * that shapes the data a template sees; see keycloakBehavior() below.
+ * Keycloak's, extracted from its keycloak-themes jar by `./gradlew installDist`, along with the
+ * ones it shares across themes from keycloak-services, so nothing about them is reproduced here.
+ * What is reproduced is the small part of Keycloak's FreeMarker provider that shapes the data a
+ * template sees; see keycloakBehavior() below.
  *
  * Run with the JDK's single-file source launcher, so there is no build step:
  *
  *   java -cp "lib/*" StockRenderer.java <themes dir>
+ *
+ * The shared templates are read from `theme-resources/templates` beside the themes dir.
  *
  * It stays running and answers one JSON request per line on stdin with one JSON response per line
  * on stdout. dev-server/stock.mjs is the other end:
@@ -68,10 +71,12 @@ public class StockRenderer {
     private static final ObjectMapper JSON = new ObjectMapper();
 
     private final Path themes;
+    private final Path shared;
     private final Map<String, Theme> loaded = new HashMap<>();
 
     StockRenderer(Path themes) {
         this.themes = themes;
+        this.shared = themes.resolveSibling("theme-resources").resolve("templates");
     }
 
     public static void main(String[] args) throws IOException {
@@ -271,7 +276,7 @@ public class StockRenderer {
                 chain.add(dir);
                 current = properties(dir.resolve("theme.properties")).getProperty("parent");
             }
-            return new Theme(chain);
+            return new Theme(chain, shared);
         } catch (IOException e) {
             throw new IllegalStateException(e.getMessage(), e);
         }
@@ -284,7 +289,7 @@ public class StockRenderer {
         final Configuration configuration = new Configuration(Configuration.VERSION_2_3_32);
         private final Map<String, Properties> messagesByLocale = new HashMap<>();
 
-        Theme(List<Path> chain) throws IOException {
+        Theme(List<Path> chain, Path shared) throws IOException {
             this.chain = chain;
 
             // Parent first, so a child's value wins, the same merge Keycloak does.
@@ -295,6 +300,10 @@ public class StockRenderer {
             List<TemplateLoader> loaders = new ArrayList<>();
             for (Path dir : chain) {
                 loaders.add(new FileTemplateLoader(dir.toFile()));
+            }
+            // Keycloak looks up a template the theme chain lacks among the shared ones.
+            if (Files.isDirectory(shared)) {
+                loaders.add(new FileTemplateLoader(shared.toFile()));
             }
             configuration.setTemplateLoader(new MultiTemplateLoader(loaders.toArray(new TemplateLoader[0])));
             configuration.setObjectWrapper(new CallableWrapper());
