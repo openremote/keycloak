@@ -29,8 +29,8 @@
     ]
   },
   "dependencies": {
-    "@openremote/or-vaadin-components": "1.28.1",
-    "@openremote/theme": "1.28.1",
+    "@openremote/or-vaadin-components": "1.36.0",
+    "@openremote/theme": "1.36.0",
     "keycloakify": "^11.16.4",
     "lit": "^3.3.1"
   },

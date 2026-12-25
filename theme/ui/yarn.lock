@@ -5,13 +5,6 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"@babel/runtime@npm:^7.17.2":
-  version: 7.29.7
-  resolution: "@babel/runtime@npm:7.29.7"
-  checksum: 10c0/ca11572f7146b21e0bde6a9ed4bb6a89eafbee5f0944c7eb54d0d8a2dac962c33638a1d611e14faa71dfbb92b4b5f9236232208568a6b7d5c6f3f39ddb91771e
-  languageName: node
-  linkType: hard
-
 "@discoveryjs/json-ext@npm:0.5.7, @discoveryjs/json-ext@npm:^0.5.7":
   version: 0.5.7
   resolution: "@discoveryjs/json-ext@npm:0.5.7"
@@ -400,94 +393,107 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openremote/core@npm:1.28.1":
-  version: 1.28.1
-  resolution: "@openremote/core@npm:1.28.1"
+"@openremote/core@npm:1.36.0":
+  version: 1.36.0
+  resolution: "@openremote/core@npm:1.36.0"
   dependencies:
-    "@openremote/model": "npm:1.28.1"
-    "@openremote/or-icon": "npm:1.28.1"
-    "@openremote/rest": "npm:1.28.1"
-    axios: "npm:1.18.1"
-    i18next: "npm:^21.5.3"
-    i18next-http-backend: "npm:^4.0.0"
+    "@openremote/model": "npm:1.36.0"
+    "@openremote/or-icon": "npm:1.36.0"
+    "@openremote/rest": "npm:1.36.0"
+    axios: "npm:1.20.0"
+    i18next: "npm:^26.7.1"
+    i18next-http-backend: "npm:^4.0.4"
     keycloak-js: "npm:^25.0.1"
     lodash.transform: "npm:^4.6.0"
-    moment: "npm:^2.29.4"
+    moment: "npm:^2.31.0"
     platform: "npm:^1.3.6"
-    qs: "npm:^6.8.0"
+    qs: "npm:^6.16.1"
     url-search-params-polyfill: "npm:^8.1.0"
-  checksum: 10c0/9f8077a2215c42283aeac754e3a16ce6a5b7fd69596654a4f4ddb265cccfc8d076777b1583db5166c4d38fb3516d2a5297f20ed7f2df13913661a08a88e60e13
+  checksum: 10c0/1634b00f8bb6bfd6685bfc5950e9096d87b3c02a060730eb897e1bdb9d7f59cececa00a26d9b0ca385160649e3c613acf297b081017c632e46ad14a31eb72000
   languageName: node
   linkType: hard
 
-"@openremote/model@npm:1.28.1":
-  version: 1.28.1
-  resolution: "@openremote/model@npm:1.28.1"
-  checksum: 10c0/f3b0739f63570babbb5c0362224cbab8fd7623e684fe99a7dce7f49ba58400c7a117158c816377fcb3551438540ab1aaab42c4a390683bef214c1bd4ff392d94
+"@openremote/model@npm:1.36.0":
+  version: 1.36.0
+  resolution: "@openremote/model@npm:1.36.0"
+  checksum: 10c0/d36aa85b54e00936a4ab6abe9f8813415eb3c504736104845fc71e48c4e815ec94478a566dd20b34f74f9ea962cf549ec2164d6633be7ef193aee2030ea54980
   languageName: node
   linkType: hard
 
-"@openremote/or-icon@npm:1.28.1":
-  version: 1.28.1
-  resolution: "@openremote/or-icon@npm:1.28.1"
+"@openremote/or-element@npm:1.36.0":
+  version: 1.36.0
+  resolution: "@openremote/or-element@npm:1.36.0"
+  dependencies:
+    lit: "npm:^3.3.1"
+  checksum: 10c0/d45adde7308be0d4810b8ff363757fb635690ebf3bd46a184fb7ba624dd8ce2a745b1a171f98859a1d428a7d2f9485d4756243985df4e1beca21cbf8ad2aa34c
+  languageName: node
+  linkType: hard
+
+"@openremote/or-icon@npm:1.36.0":
+  version: 1.36.0
+  resolution: "@openremote/or-icon@npm:1.36.0"
   dependencies:
     "@mdi/font": "npm:latest"
-    "@openremote/model": "npm:1.28.1"
+    "@openremote/model": "npm:1.36.0"
+    "@openremote/or-element": "npm:1.36.0"
     lit: "npm:^3.3.1"
-  checksum: 10c0/383ee53265fb228f85548f761cfe730a8ca82525ce7d81c9f3b2c9ff8b643838d47fdfd6e2ad53253d089d80340be2300cbae6fda239b7f99b659e3d8db99151
+  checksum: 10c0/d341ede26f08a474d9df15b3263823bd0c58e939ed9057dc7f2731b49bc289b6cbd738d84bc54eadfac353335ed0fdc0d92cc87365365cc82d8b8314b3a84660
   languageName: node
   linkType: hard
 
-"@openremote/or-vaadin-components@npm:1.28.1":
-  version: 1.28.1
-  resolution: "@openremote/or-vaadin-components@npm:1.28.1"
+"@openremote/or-vaadin-components@npm:1.36.0":
+  version: 1.36.0
+  resolution: "@openremote/or-vaadin-components@npm:1.36.0"
   dependencies:
-    "@openremote/core": "npm:1.28.1"
-    "@openremote/model": "npm:1.28.1"
-    "@vaadin/badge": "npm:~25.2.4"
-    "@vaadin/button": "npm:~25.2.4"
-    "@vaadin/checkbox": "npm:~25.2.4"
-    "@vaadin/checkbox-group": "npm:~25.2.4"
-    "@vaadin/combo-box": "npm:~25.2.4"
-    "@vaadin/confirm-dialog": "npm:~25.2.4"
-    "@vaadin/date-picker": "npm:~25.2.4"
-    "@vaadin/date-time-picker": "npm:~25.2.4"
-    "@vaadin/dialog": "npm:~25.2.4"
-    "@vaadin/item": "npm:~25.2.4"
-    "@vaadin/list-box": "npm:~25.2.4"
-    "@vaadin/menu-bar": "npm:~25.2.4"
-    "@vaadin/multi-select-combo-box": "npm:~25.2.4"
-    "@vaadin/number-field": "npm:~25.2.4"
-    "@vaadin/password-field": "npm:~25.2.4"
-    "@vaadin/radio-group": "npm:~25.2.4"
-    "@vaadin/select": "npm:~25.2.4"
-    "@vaadin/slider": "npm:~25.2.4"
-    "@vaadin/text-area": "npm:~25.2.4"
-    "@vaadin/text-field": "npm:~25.2.4"
-    "@vaadin/time-picker": "npm:~25.2.4"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.4"
+    "@openremote/core": "npm:1.36.0"
+    "@openremote/model": "npm:1.36.0"
+    "@openremote/or-element": "npm:1.36.0"
+    "@vaadin/badge": "npm:~25.3.5"
+    "@vaadin/button": "npm:~25.3.5"
+    "@vaadin/checkbox": "npm:~25.3.5"
+    "@vaadin/checkbox-group": "npm:~25.3.5"
+    "@vaadin/combo-box": "npm:~25.3.5"
+    "@vaadin/confirm-dialog": "npm:~25.3.5"
+    "@vaadin/date-picker": "npm:~25.3.5"
+    "@vaadin/date-time-picker": "npm:~25.3.5"
+    "@vaadin/dialog": "npm:~25.3.5"
+    "@vaadin/item": "npm:~25.3.5"
+    "@vaadin/list-box": "npm:~25.3.5"
+    "@vaadin/menu-bar": "npm:~25.3.5"
+    "@vaadin/multi-select-combo-box": "npm:~25.3.5"
+    "@vaadin/number-field": "npm:~25.3.5"
+    "@vaadin/password-field": "npm:~25.3.5"
+    "@vaadin/radio-group": "npm:~25.3.5"
+    "@vaadin/select": "npm:~25.3.5"
+    "@vaadin/slider": "npm:~25.3.5"
+    "@vaadin/tabs": "npm:~25.3.5"
+    "@vaadin/text-area": "npm:~25.3.5"
+    "@vaadin/text-field": "npm:~25.3.5"
+    "@vaadin/time-picker": "npm:~25.3.5"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.5"
+    i18next: "npm:^26.7.1"
     lit: "npm:^3.3.1"
-  checksum: 10c0/5a621f6a8459d077e42034d2ff1717726fcc3a950adaabcda9bb86a634d2b140e6b413a448b03f5d87ec7ca614af6a21302c3dd9429de9e1f370179a3c09f11f
+  checksum: 10c0/af2f43ac596b3eb77adca34d72a2f80d592a65f81925998a1ab2862f09b9bdae0cbe418f7b2cef5623912cf78b6c8ab553f32f7500d795f9636b88ce027a6146
   languageName: node
   linkType: hard
 
-"@openremote/rest@npm:1.28.1":
-  version: 1.28.1
-  resolution: "@openremote/rest@npm:1.28.1"
+"@openremote/rest@npm:1.36.0":
+  version: 1.36.0
+  resolution: "@openremote/rest@npm:1.36.0"
   dependencies:
-    axios: "npm:1.18.1"
-    qs: "npm:^6.8.0"
-  checksum: 10c0/299e17f5aa7314bab915f19d35e4872d2f4df3409f441bfb4aad61dc55839f7f0c42ada37e794d456eb21d7c83228207e2cbcf13940017244ddf92e88c6dd9b4
+    axios: "npm:1.20.0"
+    qs: "npm:^6.16.1"
+  checksum: 10c0/a3438d9461eea66889b6529452da305aa5d01f6a2990a2b43e62054e99811f24a717cd8f3243e0d2a026bdf5a9891e06b2308bd21915195760506b5107e6adfe
   languageName: node
   linkType: hard
 
-"@openremote/theme@npm:1.28.1":
-  version: 1.28.1
-  resolution: "@openremote/theme@npm:1.28.1"
+"@openremote/theme@npm:1.36.0":
+  version: 1.36.0
+  resolution: "@openremote/theme@npm:1.36.0"
   dependencies:
-    "@vaadin/vaadin-lumo-styles": "npm:~25.2.4"
+    "@vaadin/vaadin-lumo-styles": "npm:~25.3.5"
     inter-ui: "npm:^4.1.1"
-  checksum: 10c0/d731138cc4966e0cb5d9dab241061023d597d7ad3988b36c4acbb0f3e4b7c09b74259cc6801864b02f30192cc4ea552e868569a5c88f27fd9501af9ddf371738
+  checksum: 10c0/24e9c21bc2bd42c335d80e6a705793f67c7a956859f4bbeaa77c7f54a1e8d5edb08e2a2e0f89357031585d4080bcf559755f5edcddc88000fd9ecdb63c14a111
   languageName: node
   linkType: hard
 
@@ -900,426 +906,441 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vaadin/a11y-base@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/a11y-base@npm:25.2.6"
+"@vaadin/a11y-base@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/a11y-base@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/component-base": "npm:~25.2.6"
+    "@vaadin/component-base": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/af652f03372f52b3eccc1d0b723d12c8da7460a6047dc5cff46f62c8241d711846a74602c953848c6a16041a370bee6219b7cb37c2e9f39c904d3850877948d0
+  checksum: 10c0/0dfd0cfd337bd830ede4afc07ca08cce736b571911e3e13a0594e60889d94d25d4a461007f4b354c268fdd970b16f9ec0258e66d9e17c6c444abb36958bcb3ed
   languageName: node
   linkType: hard
 
-"@vaadin/badge@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/badge@npm:25.2.6"
+"@vaadin/badge@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/badge@npm:25.3.9"
   dependencies:
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/2b322106ffbb0e1eafac97ac939d1bb4399f62eb0691b601de97e3eaf2bfe55adb4ed40a3149684b0773924d6910cd9147020068b926cdbec24b194d86119dfc
+  checksum: 10c0/92b078775b174e85783685c8611049121f085fc5dcd82f6027f2f70c903720c9164a623955bf6557b433fe4180fff7d016627a6e9644cb9097749020f9f4e1e2
   languageName: node
   linkType: hard
 
-"@vaadin/button@npm:~25.2.4, @vaadin/button@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/button@npm:25.2.6"
-  dependencies:
-    "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
-    lit: "npm:^3.0.0"
-  checksum: 10c0/84ac24ecd29d4578307e76c6e44b7c2027109ee7ea1215c00a9d4b224c7500c82705f4f9ce8b8825d760e4e93b7eaba5684f37bc76c9f125c5e8b19a47a473ed
-  languageName: node
-  linkType: hard
-
-"@vaadin/checkbox-group@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/checkbox-group@npm:25.2.6"
+"@vaadin/button@npm:~25.3.5, @vaadin/button@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/button@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/checkbox": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/301d02f69440de5781042f2ba3ff347a18d47e369e1be41d0e53b48f59c0fe12ed0f0e5d8fafce2f023da23066ba2212fb402cf4dd4e0887c91111992d27ab3f
+  checksum: 10c0/5f31674e4bdfe9b54c67bc13c1c6b495b6c68a81dbeb4c048cd303308e3de0d94ae5712187122c785f97905f900a74d8102b2f783e6ec9605f1e7aaec6205e4e
   languageName: node
   linkType: hard
 
-"@vaadin/checkbox@npm:~25.2.4, @vaadin/checkbox@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/checkbox@npm:25.2.6"
+"@vaadin/checkbox-group@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/checkbox-group@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/checkbox": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/36f3e9e00b4f8de7f31384224f2eaffe9882647d4aed4ce6ca29f0d04cc5d3c89171e77c3860202036877c3769862ff0a350a6d39c7f4034e5911acf03de346e
+  checksum: 10c0/e6cf364ee1719e4de8d90469717258377eca138b3050259d248c34f21583f880d59ed8126dfee3ea8e1960d37456348690041ce186c9a6dc03e0e96507280a26
   languageName: node
   linkType: hard
 
-"@vaadin/combo-box@npm:~25.2.4, @vaadin/combo-box@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/combo-box@npm:25.2.6"
+"@vaadin/checkbox@npm:~25.3.5, @vaadin/checkbox@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/checkbox@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/input-container": "npm:~25.2.6"
-    "@vaadin/item": "npm:~25.2.6"
-    "@vaadin/lit-renderer": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/7d4da9a19bae22246baedcacf4b6276037ea39464742a3ac072e59bb63b0ee7b9122f23cfa9c9971f5e59e13f15e8e6fe9e174ae3962fcbb4e15b84f87e8f910
+  checksum: 10c0/e37dea5a01ae876168ef74991ff91e2f591066b2e4675863c2f905ecb9f6977e6ba87e37c51f15d7c52caecdbc4736091dfbc52c9ab834030e47f107161f601c
   languageName: node
   linkType: hard
 
-"@vaadin/component-base@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/component-base@npm:25.2.6"
+"@vaadin/combo-box@npm:~25.3.5, @vaadin/combo-box@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/combo-box@npm:25.3.9"
+  dependencies:
+    "@open-wc/dedupe-mixin": "npm:^1.3.0"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/input-container": "npm:~25.3.9"
+    "@vaadin/item": "npm:~25.3.9"
+    "@vaadin/lit-renderer": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
+    lit: "npm:^3.0.0"
+  checksum: 10c0/00f41a058bd5630e29eb8d04326d803e14e4fc0c06806d66d6049ce9cd5eecf0ea9682c92d2dac4a862e55043ca4bb0dd0d3a51acd1ca76299b3251663a899d7
+  languageName: node
+  linkType: hard
+
+"@vaadin/component-base@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/component-base@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
     "@vaadin/vaadin-development-mode-detector": "npm:^2.0.0"
     "@vaadin/vaadin-usage-statistics": "npm:^2.1.0"
     lit: "npm:^3.0.0"
-  checksum: 10c0/6178f28b7562c6f9af20b071f6f5ae35256936d5019747bafc3edb84f4d97d61e86c9f5a22bc35bc7ef5ff8b0a700a4ed0ea0450c8d12e69b5ff32a13772c187
+  checksum: 10c0/da53d6d1764f53681ec8216c1ef149223de1946829356d12c51f3fccdc959274ba8ff7222a98faf119a2c65b348bb6a3bcadaf6bf775979ace27235049225f75
   languageName: node
   linkType: hard
 
-"@vaadin/confirm-dialog@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/confirm-dialog@npm:25.2.6"
+"@vaadin/confirm-dialog@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/confirm-dialog@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/button": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/dialog": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/button": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/dialog": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/2f35566890b15efe00b1b2bd448d11c7d9d7f51922ff14f1996331f5ab257dcc13c0bbc770773af7f029d045a9a022e7445f8231f8bfce4ebf7ad26cf7b17a0f
+  checksum: 10c0/f49482f8e217e0e663dc53a744b16bc3d73f24106d1873488667c2031a64801ecd9f0c2f5e3225a0326ea206c94c5a4b8aef7b38cdf08b3266b4e254561cefa5
   languageName: node
   linkType: hard
 
-"@vaadin/context-menu@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/context-menu@npm:25.2.6"
+"@vaadin/context-menu@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/context-menu@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/item": "npm:~25.2.6"
-    "@vaadin/list-box": "npm:~25.2.6"
-    "@vaadin/lit-renderer": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/item": "npm:~25.3.9"
+    "@vaadin/list-box": "npm:~25.3.9"
+    "@vaadin/lit-renderer": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/186c4af598102501605203a46e1b42a9a3f9bef2cb769408fb685e340d4bdaa3398acc70336444a76df27b7661130e6b594548cfdef02a588bac9518c4e92dda
+  checksum: 10c0/6f82156c24559363eedf212c88b7f6f46144ba1bcf6a1126444b6f8f131fc9085ea3f41878d01c5c3ba820d84881a72a93aeec42c9999aa68a69ca09c5fb0ec5
   languageName: node
   linkType: hard
 
-"@vaadin/date-picker@npm:~25.2.4, @vaadin/date-picker@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/date-picker@npm:25.2.6"
+"@vaadin/date-picker@npm:~25.3.5, @vaadin/date-picker@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/date-picker@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/button": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/input-container": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/button": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/input-container": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/f822393150e5182829718d119a4c03b0b98c5b4795cc33f3dc31b87f892d7fae1cc554c352322afb7d66b71dc92475a2eb79b1fc6087258c325f10af62866334
+  checksum: 10c0/af82cee91322ee6ecaf4854dbbefbd50de9593dd81c93bba592a2bf68139eb49fe1055b8b1dea257954bde0f5af608d44d50e82c76ff0f71cd6d7deff035bbef
   languageName: node
   linkType: hard
 
-"@vaadin/date-time-picker@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/date-time-picker@npm:25.2.6"
+"@vaadin/date-time-picker@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/date-time-picker@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/date-picker": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/time-picker": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/date-picker": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/time-picker": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/9e21f0f7a896389934a0183dd525604099c36c293728d6b52e46545bcd0c96632cab01cafbf35a28422b9ac298fb1f202bf735f0bff802c0d07642e736d1b51e
+  checksum: 10c0/b7e41513dd2c17663b7d73a62920f9a0b145f915dbc7cdcf543acf2f698c188b50ff2e5fe51273d3836a04072bd1ce1c15b1b4e5db8de4c4baca86fafb67612f
   languageName: node
   linkType: hard
 
-"@vaadin/dialog@npm:~25.2.4, @vaadin/dialog@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/dialog@npm:25.2.6"
+"@vaadin/dialog@npm:~25.3.5, @vaadin/dialog@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/dialog@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/lit-renderer": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/lit-renderer": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/c7e73730e119a602f2aa4c5b16584031c49130edef5b07d024031a7560a414bc7333416a13b75fcc464948453e7ea12c6dd8309308887d80672eb430bd218a60
+  checksum: 10c0/d8860ecd514643757dc6dcc37550f8fe87dbc223ebc9152edcddec1589c924b895c875768eb39ee3c880cb6c7e2f87044ca6ad4e567c53745309121fa9ac11f5
   languageName: node
   linkType: hard
 
-"@vaadin/field-base@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/field-base@npm:25.2.6"
+"@vaadin/field-base@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/field-base@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/f9d7ca6782b0354e0e207977cabe8d4e142954ba75b6d6cdc57c53e649e366aad4dfb160e84d0e8daa974adc3f7c06ade1e91b01e6c1a79b70488308d6d73f42
+  checksum: 10c0/105048f86627534372059e8a21ee3aa961885681b4ac95c1ad27b5f8a4dac5df26b76dc8b86eb55c5f95f1e46049f66cf177045839127102aee3c86b413ae031
   languageName: node
   linkType: hard
 
-"@vaadin/icon@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/icon@npm:25.2.6"
+"@vaadin/icon@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/icon@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/5a6d17f7abfde8dff1c0a1c6841f9a24ffc32ee8f352bd10a780bac685a4c1dc16b51479546b42be2b9763d3dbdacb97ab6a2ef087beecad7366187cc1f4dbde
+  checksum: 10c0/8cc87f7f7b3a4735d18bd24f2ff8837aade1acc2f9174ff754f148317c64270a875a6ecd34ff4fa406c36e8df516e52dee4faac8e6ca8b095aaab9aa7bda9d05
   languageName: node
   linkType: hard
 
-"@vaadin/input-container@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/input-container@npm:25.2.6"
+"@vaadin/input-container@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/input-container@npm:25.3.9"
   dependencies:
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/0f626a75b7dea31396c021c5fd8e8989eff867448b7dc0409f37cbcd58233acfbe6980f9233fb06a7f5fc73cfeb970eaba22d2a8c155085f1c5d977e0bbcd017
+  checksum: 10c0/7af38d3c0de85dd16f1357bb7b3c82ff43bc1d5cb44019d93d195503c3787e29a4335ee3e4f661bdf0db2842c42ec24057640462b5b19680adcd803923b195ff
   languageName: node
   linkType: hard
 
-"@vaadin/item@npm:~25.2.4, @vaadin/item@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/item@npm:25.2.6"
-  dependencies:
-    "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
-    lit: "npm:^3.0.0"
-  checksum: 10c0/cda1b1a281e8f86fa17b735434b9617e386878e3da8c1b1ff9ec8471b19cd43e5fdb512912900128a5a675c21229f987feb355d40cfb9695f66237f40c8ee2f8
-  languageName: node
-  linkType: hard
-
-"@vaadin/list-box@npm:~25.2.4, @vaadin/list-box@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/list-box@npm:25.2.6"
+"@vaadin/item@npm:~25.3.5, @vaadin/item@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/item@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/item": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/5569bae20bca0f8d8871653907a66ad4310ddf2ca22a9e27fc08137765447b2cbb8c6572a61c0b3bb16aab3db35926a6ba5da2cfc7373cbad2b492e7f93502d9
+  checksum: 10c0/85e05fde2e4634e228041ec4b7b5618c5a0b0b4cbecea8d92aee6e7d935c10a19fb9194dc049a48510ef38ae9da28adba169dfb6f4372089f42e5dec9c820ea5
   languageName: node
   linkType: hard
 
-"@vaadin/lit-renderer@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/lit-renderer@npm:25.2.6"
-  dependencies:
-    lit: "npm:^3.0.0"
-  checksum: 10c0/705176215f8c45e758212052a4f7a50050690d1b0cb66f20ec894dd0bfe55ad3c101afa84d77f1671e91b858af50e787fcc00c394095e0b3b0f5be35f04200e9
-  languageName: node
-  linkType: hard
-
-"@vaadin/menu-bar@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/menu-bar@npm:25.2.6"
+"@vaadin/list-box@npm:~25.3.5, @vaadin/list-box@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/list-box@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/button": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/context-menu": "npm:~25.2.6"
-    "@vaadin/item": "npm:~25.2.6"
-    "@vaadin/list-box": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/item": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/601bc1c68ddbcfb3948aae583ce3bdad82ba51d3c570314ef7255aab4f8335aa8351f325756d593e357dab65bfd0ff2e28fe5700d504ed577b4e87699d2f26bd
+  checksum: 10c0/809ea8e875191f6be89cf6eb1b5dac4f50cad7b341906b498fc03a1e611818700223a63e9004991ac12bb163888430144b6b60259b7af9295498cb5698e2a0fd
   languageName: node
   linkType: hard
 
-"@vaadin/multi-select-combo-box@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/multi-select-combo-box@npm:25.2.6"
+"@vaadin/lit-renderer@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/lit-renderer@npm:25.3.9"
   dependencies:
-    "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/combo-box": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/input-container": "npm:~25.2.6"
-    "@vaadin/item": "npm:~25.2.6"
-    "@vaadin/lit-renderer": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
     lit: "npm:^3.0.0"
-  checksum: 10c0/6ffa5a3cf6497ce407a41f5401c0ad1ff657c412b43225180a551ac6267c14b79cb3a091e60d55450f3837cc646973970e853e62013b4944786e550a1d8f4d8f
+  checksum: 10c0/5374d006125bcaaf3ef9a45c3264798c9e3e92640661db7be00886c729ce4b987ada107ae4528f6ee30f898f7cf65ce91720743ece254964296f70d03fe26d55
   languageName: node
   linkType: hard
 
-"@vaadin/number-field@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/number-field@npm:25.2.6"
+"@vaadin/menu-bar@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/menu-bar@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/input-container": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/button": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/context-menu": "npm:~25.3.9"
+    "@vaadin/item": "npm:~25.3.9"
+    "@vaadin/list-box": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/9d41b79d3c984c63c22b8fb50ddc05c4d2e38c32cc0de5394c40cf616f560ad4f592ad48252ccf8edf47193c6f284fc80de0926d82ce9495bcb10154577c26f6
+  checksum: 10c0/43f11867d4e2fb229b24a62ccc17e861b1145815f4ec3d798e60e198fe9aee219ade4023d2e0d21f6520938bafcea45ff636e7bab62fc2f1de3e1472e5e593ff
   languageName: node
   linkType: hard
 
-"@vaadin/overlay@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/overlay@npm:25.2.6"
+"@vaadin/multi-select-combo-box@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/multi-select-combo-box@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/combo-box": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/input-container": "npm:~25.3.9"
+    "@vaadin/item": "npm:~25.3.9"
+    "@vaadin/lit-renderer": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/c919f32401c37607b15b63d1675e69f8c9c70b40ed19ebcfc32fb6f17f90507df6f1b07e0ab8e8dae9cacda0c36b11ac2bbb4586402f1c91fbc1e8563fc40c9b
+  checksum: 10c0/a909394b3bd98d8a80c29a92c63dac5962cbfd04a547ddff8adbfb9a43e947f39ff9fe2ea05a1cb770a2919f6e6ad0f1bd36900bc8eb20f4da8b763cd4360c0b
   languageName: node
   linkType: hard
 
-"@vaadin/password-field@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/password-field@npm:25.2.6"
+"@vaadin/number-field@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/number-field@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/button": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/text-field": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/input-container": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/45f39ba87757ca4af7ac0136d18b5bf6b27c55c9e9ccb85804259567b0a29d241e29316e1627a55a646f93f236897378f8f2a93a4860e2d8ebae5a789be325c6
+  checksum: 10c0/f6a1c1432a1ac46180845e4e699f966583d8a7b874a485e4c1001c5ae88542bdcf63be453b035860564561c3cda14c80cc7966f48f3ac436c2ee43e357c47b2a
   languageName: node
   linkType: hard
 
-"@vaadin/radio-group@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/radio-group@npm:25.2.6"
+"@vaadin/overlay@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/overlay@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/7c376d0aa7ae2bea468bceee655d658308935b99e35eda9baac797ec53ab680d004fc22506955e7a688fa81965dd04e3e1faaf6dd3737df3944f7520b8a1d081
+  checksum: 10c0/19bf473df5a820bc7b907a165fdc8809241bb46721dc0e7648487265bd7dadc876c98bb7fb541524efc41cbbbb04a878fb0a96d5cf1a5e48d2add49b768638c8
   languageName: node
   linkType: hard
 
-"@vaadin/select@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/select@npm:25.2.6"
+"@vaadin/password-field@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/password-field@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/button": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/input-container": "npm:~25.2.6"
-    "@vaadin/item": "npm:~25.2.6"
-    "@vaadin/list-box": "npm:~25.2.6"
-    "@vaadin/lit-renderer": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/button": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/text-field": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/f90fed639b1c589f448044a0a591a78429b15520a9ca21a2ac5cd032f44786782337c4e4b1dc38c724bd1954e10cab402259e889bf8742e58cd5f779550c9d48
+  checksum: 10c0/e1591206dc9599998dd908fd3f3242347ed0dd7b2aa27eeb16f5723d445d748f58b71ec0eaa2e5df248f8fd5ad479d18cb9eb08e289ef985c9eeffa4dac90eb6
   languageName: node
   linkType: hard
 
-"@vaadin/slider@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/slider@npm:25.2.6"
+"@vaadin/radio-group@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/radio-group@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/2b303f2178fbc858213d0c5c2af99802e68fd14dd26fe584b3a5a72b93815ca4f7544ec340ebf05a1d0dabccdd39dae3d877d431e2d87b0b6578026c11d144d7
+  checksum: 10c0/6fc3c6c8634524c44b54494c7ff34b00439b229451a20f963784b1c4d22dec23d3e065a264b19b42e86acff989b5cf088c7abd7b9116c3c326af99ff0833abd6
   languageName: node
   linkType: hard
 
-"@vaadin/text-area@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/text-area@npm:25.2.6"
+"@vaadin/select@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/select@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/input-container": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/button": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/input-container": "npm:~25.3.9"
+    "@vaadin/item": "npm:~25.3.9"
+    "@vaadin/list-box": "npm:~25.3.9"
+    "@vaadin/lit-renderer": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/f00a84fa3f6b92b98e60294bf4752b8bf67f529deca48607c2eb0582a9a37a0c072ab29f1830d93f7462fa870305d84280cd38459bca23460cb216f3c472a74e
+  checksum: 10c0/dd599758ebb6e663f7479624bfa328805a66da832c3c3b54afb6a5bad3407366b23ca81353450eadbf42a25011830c57b83f661bc49bc05a4c9da829e19d5e4b
   languageName: node
   linkType: hard
 
-"@vaadin/text-field@npm:~25.2.4, @vaadin/text-field@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/text-field@npm:25.2.6"
+"@vaadin/slider@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/slider@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/input-container": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/e13f98674683d80a5afdbfc71be7633309aa1ee5cf7616c57b88a22bd3259168e242602d3a35c68b93dc0323f0ca53ffd97707bd0de8554e2d244f933139fe98
+  checksum: 10c0/072c278791a9078adb4c53bdce2b82101071dd02ee431e0d20f157390073de12e99102b00e9befd99b3480c3db27140933fbcc8a05eb402dc54155092f2f605e
   languageName: node
   linkType: hard
 
-"@vaadin/time-picker@npm:~25.2.4, @vaadin/time-picker@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/time-picker@npm:25.2.6"
+"@vaadin/tabs@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/tabs@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/a11y-base": "npm:~25.2.6"
-    "@vaadin/combo-box": "npm:~25.2.6"
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/field-base": "npm:~25.2.6"
-    "@vaadin/input-container": "npm:~25.2.6"
-    "@vaadin/item": "npm:~25.2.6"
-    "@vaadin/overlay": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/item": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/588a12fb1bd149f94d4e795592c7f864e291ab50d03e3aeb014422653b5ffbf2fce0076f45fbaa7e691fc0cfe2d7957c7b5eb227509513b8dfeaf746d1ae3d69
+  checksum: 10c0/dff6825a4b077cd975b39b12a580aa6d19dd95eb6117ffcfad68c44194e2ae403e4b9644f71d0a3375c7660b7e3361ba68a830f78c58b48aae64246b0fb6051f
+  languageName: node
+  linkType: hard
+
+"@vaadin/text-area@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/text-area@npm:25.3.9"
+  dependencies:
+    "@open-wc/dedupe-mixin": "npm:^1.3.0"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/input-container": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
+    lit: "npm:^3.0.0"
+  checksum: 10c0/6331a3e3dbbb6f31c25970aabc13afe81ca86aac2f9ad8506a1729dae5ef07d107150017f366db803525cb700aa6856762da7f4d7620dcef18894e167544994e
+  languageName: node
+  linkType: hard
+
+"@vaadin/text-field@npm:~25.3.5, @vaadin/text-field@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/text-field@npm:25.3.9"
+  dependencies:
+    "@open-wc/dedupe-mixin": "npm:^1.3.0"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/input-container": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
+    lit: "npm:^3.0.0"
+  checksum: 10c0/f6c4c74e056895a6c80e2a60a78ac1af95f10d801f70aa798a86dce9ea589012b4fd8046348ff4473d2cbe758a8344d1b890d54f436d091dcc10abf4e1ef7da9
+  languageName: node
+  linkType: hard
+
+"@vaadin/time-picker@npm:~25.3.5, @vaadin/time-picker@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/time-picker@npm:25.3.9"
+  dependencies:
+    "@open-wc/dedupe-mixin": "npm:^1.3.0"
+    "@vaadin/a11y-base": "npm:~25.3.9"
+    "@vaadin/combo-box": "npm:~25.3.9"
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/field-base": "npm:~25.3.9"
+    "@vaadin/input-container": "npm:~25.3.9"
+    "@vaadin/item": "npm:~25.3.9"
+    "@vaadin/overlay": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
+    lit: "npm:^3.0.0"
+  checksum: 10c0/f55300da9e349ae287aa33f97a4f335d3f588e7bb29a87f054a23144e84264006789591e9425529b7aaa18ec282b29dc3f3fe1b38bca45c99708ad613c8f069d
   languageName: node
   linkType: hard
 
@@ -1330,25 +1351,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vaadin/vaadin-lumo-styles@npm:~25.2.4":
-  version: 25.2.6
-  resolution: "@vaadin/vaadin-lumo-styles@npm:25.2.6"
+"@vaadin/vaadin-lumo-styles@npm:~25.3.5":
+  version: 25.3.9
+  resolution: "@vaadin/vaadin-lumo-styles@npm:25.3.9"
   dependencies:
-    "@vaadin/component-base": "npm:~25.2.6"
-    "@vaadin/icon": "npm:~25.2.6"
-    "@vaadin/vaadin-themable-mixin": "npm:~25.2.6"
-  checksum: 10c0/d3b5e5718f280ad277a9f49a765dd07bc05d7d30680001edf2b325eecb99986237894b0c52ed692fc9d5a0c5786375d506afadd5e36dc20514691f92ef22d849
+    "@vaadin/component-base": "npm:~25.3.9"
+    "@vaadin/icon": "npm:~25.3.9"
+    "@vaadin/vaadin-themable-mixin": "npm:~25.3.9"
+  checksum: 10c0/98de8b6d9aadee649f03791366d17898e01dcdfd67e39883764c7c1d069ffd353e4007d8e5a707e804e33e26eb30e094c3246c26105de24571bf7fd79ae73ced
   languageName: node
   linkType: hard
 
-"@vaadin/vaadin-themable-mixin@npm:~25.2.4, @vaadin/vaadin-themable-mixin@npm:~25.2.6":
-  version: 25.2.6
-  resolution: "@vaadin/vaadin-themable-mixin@npm:25.2.6"
+"@vaadin/vaadin-themable-mixin@npm:~25.3.5, @vaadin/vaadin-themable-mixin@npm:~25.3.9":
+  version: 25.3.9
+  resolution: "@vaadin/vaadin-themable-mixin@npm:25.3.9"
   dependencies:
     "@open-wc/dedupe-mixin": "npm:^1.3.0"
-    "@vaadin/component-base": "npm:~25.2.6"
+    "@vaadin/component-base": "npm:~25.3.9"
     lit: "npm:^3.0.0"
-  checksum: 10c0/6fb9adc04e5d10382a9485d93cc15803c9211888059adbeed4155dc325b8128c6ec91ac22f2e2cc163208c06928bc59ebd190fc39c0751470745ba29c869fe0c
+  checksum: 10c0/8b0137b03cafe01a7f4c44c14095d9432e801ce8b1b1c6bb2656f5187f9c4af04954ac568435da3ba452d164570286476f616983eb0fe2e3d7c86213b6bf3361
   languageName: node
   linkType: hard
 
@@ -1489,15 +1510,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:1.18.1":
-  version: 1.18.1
-  resolution: "axios@npm:1.18.1"
+"axios@npm:1.20.0":
+  version: 1.20.0
+  resolution: "axios@npm:1.20.0"
   dependencies:
     follow-redirects: "npm:^1.16.0"
-    form-data: "npm:^4.0.5"
+    form-data: "npm:^4.0.6"
     https-proxy-agent: "npm:^5.0.1"
     proxy-from-env: "npm:^2.1.0"
-  checksum: 10c0/9d9378a3af0d0ad730a52ad9d15ec7201f3926ad6e7e8bbffc5ae21ca2835ad11d1d9598698f5dd9718917486039f55ea1d7dc23d8e44fa827a55cc3262c02fc
+  checksum: 10c0/976088acf532286356f4c2e65df1ef47ba7da3936d83e928d0d64357bbf5370456abd3eb5826c15df322335fcb1fe200d4a84b4fcf20ffccdd63b40d80fa495c
   languageName: node
   linkType: hard
 
@@ -2050,16 +2071,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"form-data@npm:^4.0.5":
-  version: 4.0.6
-  resolution: "form-data@npm:4.0.6"
+"form-data@npm:^4.0.6":
+  version: 4.0.7
+  resolution: "form-data@npm:4.0.7"
   dependencies:
     asynckit: "npm:^0.4.0"
     combined-stream: "npm:^1.0.8"
     es-set-tostringtag: "npm:^2.1.0"
     hasown: "npm:^2.0.4"
     mime-types: "npm:^2.1.35"
-  checksum: 10c0/43947a77bf0ff45c6ceed789778982d47a3f3e720a74b71721174ebf3310a5f1a8be1d6b38a3ee3688e8a18a2c4273073ec0844cd37efda3eaf46d41c9c318ff
+  checksum: 10c0/602389fbafbd6375ca67970d29869b2c2a5624e4329d65e59d62d5e8d5d5ff2752694c8ad4ffdb768cf7110b0eee95c6c181d907b7d58a94151db93229d0efdb
   languageName: node
   linkType: hard
 
@@ -2319,19 +2340,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next-http-backend@npm:^4.0.0":
-  version: 4.0.1
-  resolution: "i18next-http-backend@npm:4.0.1"
-  checksum: 10c0/faf837f4260842cb43cd152ff4099ff1811e75c1b4a56a24d116a60f5b5d4ab2e189821f5f9ecf58df4927d91e77ca440ba44bd51220af347db850745da44346
+"i18next-http-backend@npm:^4.0.4":
+  version: 4.1.3
+  resolution: "i18next-http-backend@npm:4.1.3"
+  checksum: 10c0/60e7a102b130469e7112477bdb4bcc4db1d4a265022219f3acfd2d4bdf1dfb5fa0d334ac9a6c66be83cffd5e5cfc509b810e2bb0caedf6365d0080dbc02647b0
   languageName: node
   linkType: hard
 
-"i18next@npm:^21.5.3":
-  version: 21.10.0
-  resolution: "i18next@npm:21.10.0"
-  dependencies:
-    "@babel/runtime": "npm:^7.17.2"
-  checksum: 10c0/2a674739aab219704d5a0bf62d03bed20ad2bceff9579efb4da61c4946c883fc172062ba7405a26bf795995860f2ab15826b05271f4c457bf7eb19e852f6006d
+"i18next@npm:^26.7.1":
+  version: 26.7.2
+  resolution: "i18next@npm:26.7.2"
+  peerDependencies:
+    typescript: ^5 || ^6 || ^7
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/671576c1a225e10994cff250dfc44585fcccc4486cda4162caadbefe5287052e56998fe80aa15e36e1c441215b601770702a820fd1dc5511255bc4ad514aa2cf
   languageName: node
   linkType: hard
 
@@ -2684,10 +2708,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"moment@npm:^2.29.4":
-  version: 2.30.1
-  resolution: "moment@npm:2.30.1"
-  checksum: 10c0/865e4279418c6de666fca7786607705fd0189d8a7b7624e2e56be99290ac846f90878a6f602e34b4e0455c549b85385b1baf9966845962b313699e7cb847543a
+"moment@npm:^2.31.0":
+  version: 2.31.0
+  resolution: "moment@npm:2.31.0"
+  checksum: 10c0/3755b186b8ff62c565685ce69dde55bf46003c0329139be5c8dd7845cd567bfd7d02be3a13e379a25acb9e98f6b87136c4776745e440615a4f5ca8dd9a8815b9
   languageName: node
   linkType: hard
 
@@ -2838,8 +2862,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "openremote-keycloak-login-theme@workspace:."
   dependencies:
-    "@openremote/or-vaadin-components": "npm:1.28.1"
-    "@openremote/theme": "npm:1.28.1"
+    "@openremote/or-vaadin-components": "npm:1.36.0"
+    "@openremote/theme": "npm:1.36.0"
     "@rspack/cli": "npm:^1.6.0"
     "@rspack/core": "npm:^1.6.0"
     cross-env: "npm:^7.0.3"
@@ -2941,7 +2965,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qs@npm:^6.8.0, qs@npm:~6.15.1":
+"qs@npm:^6.16.1":
+  version: 6.17.2
+  resolution: "qs@npm:6.17.2"
+  dependencies:
+    es-define-property: "npm:^1.0.1"
+    side-channel: "npm:^1.1.1"
+  checksum: 10c0/37133d66ea408180b7405cb6d58c9670f1711a83c26f695ef0b1fe516ff970ca4580c6cbdaf8f137f2e81353334b51763cb85f0823ff62efbcceb834fa4329be
+  languageName: node
+  linkType: hard
+
+"qs@npm:~6.15.1":
   version: 6.15.3
   resolution: "qs@npm:6.15.3"
   dependencies:
