@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@rspack/cli": "^1.6.0",
-    "@rspack/core": "^1.6.0",
+    "@rspack/core": "^2.3.7",
     "cross-env": "^7.0.3",
     "inter-ui": "^4.1.1",
     "typescript": "^5.9.0"
