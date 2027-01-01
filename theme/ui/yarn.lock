@@ -2499,14 +2499,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"keycloakify@npm:^11.16.4":
-  version: 11.16.4
-  resolution: "keycloakify@npm:11.16.4"
+"keycloakify@npm:^11.16.8":
+  version: 11.16.8
+  resolution: "keycloakify@npm:11.16.8"
   dependencies:
     tsafe: "npm:^1.8.5"
   bin:
     keycloakify: bin/main.js
-  checksum: 10c0/4379f21bd9281d6c10acfc03921b82c662817b38cddafadabe76920ce6129224d682ac4a29f6073876d95d67a9a5982c1ac44979b17ac3b62ff68aa78dfda9d3
+  checksum: 10c0/f5b6c4c9a8c4d52b54ddea5709ecd6dd74fb381a3fee54dcf18058688c16c98ac891d9ade4ca89148b1ffe8123f20d60cbf0803bc52426507d6eb3dbbb7acc4f
   languageName: node
   linkType: hard
 
@@ -2844,7 +2844,7 @@ __metadata:
     "@rspack/core": "npm:^1.6.0"
     cross-env: "npm:^7.0.3"
     inter-ui: "npm:^4.1.1"
-    keycloakify: "npm:^11.16.4"
+    keycloakify: "npm:^11.16.8"
     lit: "npm:^3.3.1"
     typescript: "npm:^5.9.0"
   languageName: unknown
